@@ -1,0 +1,44 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    bool first = 1;
+    while (getline(cin, s)) {
+        if (first == 0) {
+            cout << endl;
+        } else {
+            first = 0;
+        }
+        sort(s.begin(), s.end());
+        reverse(s.begin(), s.end());
+        vector<char> word;
+        vector<int> count;
+        for (int i=0; i<(int)s.length(); i++) {
+            bool button = 0;
+            for (int j=0; j<(int)word.size(); j++) {
+                if (word[j] == s[i]) {
+                    count[j]++;
+                    button = 1;
+                    break;
+                }
+            }
+            if (button == 0) {
+                word.push_back(s[i]);
+                count.push_back(1);
+            }
+        }
+        for (int i=0; i<(int)count.size()-1; i++) {
+            for (int j=0; j<(int)count.size()-1-i; j++) {
+                if (count[j] > count[j+1]) {
+                    swap(count[j], count[j+1]);
+                    swap(word[j], word[j+1]);
+                }
+            }
+        }
+        for (int i=0; i<(int)count.size(); i++) {
+            cout << (int)word[i] << ' ' << count[i] << endl;
+        }
+    }
+    return 0;
+}
