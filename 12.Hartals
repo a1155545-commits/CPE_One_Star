@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    for (int i=0; i<n; i++) {
+        int days, k, sum = 0;
+        cin >> days;
+        cin >> k;
+        vector<int> holi(days, 0);
+        for (int j=0; j<k; j++) {
+            int temp;
+            cin >> temp;
+            for (int t=0; t<days; t++) {
+                if ((t+1) % temp == 0) {
+                    holi[t] = 1;
+                }
+            }
+        }
+        for (int j=0; j<days; j++) {
+            if ((j+1) % 7 == 6 || (j+1) % 7 == 0) {
+                holi[j] = 0;
+            }
+            sum += holi[j];
+        }
+        cout << sum << endl;
+    }
+    return 0;
+}
