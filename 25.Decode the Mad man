@@ -1,0 +1,26 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string text = "`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./";
+    string s;
+    while (getline(cin, s)) {
+        for (char x: s) {
+            if (x == ' ') {
+                cout << ' ';
+                continue;
+            }
+            if (x >= 'A' && x <= 'Z') {
+                x = 'a' + (x - 'A');
+            }
+            for (int i=0; i<text.length(); i++) {
+                if (x == text[i]) {
+                    cout << text[i-2];
+                    break;
+                }
+            }
+        }
+        cout << endl;
+    }
+    return 0;
+}
