@@ -1,0 +1,34 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long a, b;
+    while (cin >> a >> b) {
+        bool button = 0;
+        vector<long long> num;
+        if (b == 0 || b == 1 || a == 1) {
+            cout << "Boring!" << endl;
+            continue;
+        }
+        while (a >= b) {
+            if (a % b != 0) {
+                button = 1;
+                break;
+            }
+            num.push_back(a);
+            a /= b;
+        }
+        if (a != 1) {
+            button = 1;
+        }
+        if (button == 1) {
+            cout << "Boring!" << endl;
+            continue;
+        }
+        for (int i=0; i<num.size(); i++) {
+            cout << num[i] << ' ';
+        }
+        cout << 1 << endl;
+    }
+    return 0;
+}
