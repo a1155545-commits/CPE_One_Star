@@ -1,0 +1,38 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    while (cin >> n) {
+        if (n == 0) {
+            break;
+        }
+        int up = 1, north = 2, west = 3;
+        for (int i=0; i<n; i++) {
+            string s;
+            cin >> s;
+            if (s == "north") {
+                int temp = up;
+                up = 7 - north;
+                north = temp;
+            }
+            if (s == "south") {
+                int temp = up;
+                up = north;
+                north = 7 - temp;
+            }
+            if (s == "west") {
+                int temp = up;
+                up = 7 - west;
+                west = temp;
+            }
+            if (s == "east") {
+                int temp = up;
+                up = west;
+                west = 7 - temp;
+            }
+        }
+        cout << up << endl;
+    }
+    return 0;
+}
