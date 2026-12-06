@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string a, b;
+    vector<char> word(26);
+    for (int i=0; i<26; i++) {
+        word[i] = 'a' + i;
+    }
+    while (getline(cin, a)) {
+        getline(cin, b);
+        vector<int> A(26, 0);
+        vector<int> B(26, 0);
+        for (char x: a) {
+            for (int i=0; i<26; i++) {
+                if (x == word[i]) {
+                    A[i]++;
+                    break;
+                }
+            }
+        }
+        for (char x: b) {
+            for (int i=0; i<26; i++) {
+                if (x == word[i]) {
+                    B[i]++;
+                    break;
+                }
+            }
+        }
+        for (int i=0; i<26; i++) {
+            A[i] = min(A[i], B[i]);
+            if (A[i] > 0) {
+                while (A[i] != 0) {
+                    cout << word[i];
+                    A[i]--;
+                }
+            }
+        }
+        cout << endl;
+    }
+    return 0;
+}
