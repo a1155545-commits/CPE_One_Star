@@ -1,0 +1,39 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    vector<string> country;
+    vector<int> count;
+    for (int i=0; i<n; i++) {
+        string s;
+        cin >> s;
+        bool button = 0;
+        for (int j=0; j<(int)country.size(); j++) {
+            if (country[j] == s) {
+                count[j]++;
+                button = 1;
+                break;
+            }
+        }
+        if (button == 0) {
+            country.push_back(s);
+            count.push_back(1);
+        }
+        getline(cin, s);
+    }
+    for (int i=0; i<(int)count.size()-1; i++) {
+        for (int j=0; j<(int)count.size()-1-i; j++) {
+            if (country[j] > country[j+1]) {
+                swap(country[j], country[j+1]);
+                swap(count[j], count[j+1]);
+            }
+        }
+    }
+    for (int i=0; i<(int)count.size(); i++) {
+        cout << country[i] << ' ' << count[i] << endl;
+    }
+    return 0;
+}
