@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long n;
+    while (cin >> n) {
+        if (n == 0) {
+            break;
+        }
+        string bin = "";
+        int sum = 0;
+        while (n > 0) {
+            if (n % 2 == 1) {
+                sum++;
+                bin += '1';
+            } else {
+                bin += '0';
+            }
+            n /= 2;
+        }
+        reverse(bin.begin(), bin.end());
+        cout << "The parity of " << bin << " is " << sum << " (mod 2)." << endl;
+    }
+    return 0;
+}
