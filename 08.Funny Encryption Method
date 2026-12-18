@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    for (int i=0; i<n; i++) {
+        int num1, ans1 = 0, ans2 = 0;
+        cin >> num1;
+        int num2 = num1;
+        while (num1 > 0) {
+            ans1 += num1 % 2;
+            num1 /= 2;
+        }
+        int count = 1;
+        while (num2 > 0) {
+            num1 += (num2 % 10) * count;
+            count *= 16;
+            num2 /= 10;
+        }
+        while (num1 > 0) {
+            ans2 += num1 % 2;
+            num1 /= 2;
+        }
+        cout << ans1 << ' ' << ans2 << endl;
+    }
+    return 0;
+}
