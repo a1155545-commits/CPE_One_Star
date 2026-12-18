@@ -1,0 +1,19 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long n;
+    while (cin >> n) {
+        if (n == 0) {
+            break;
+        }
+        long long sum = 0;
+        for (long long i=1; i<n; i++) {
+            for (long long j=i+1; j<=n; j++) {
+                sum += __gcd(i, j);
+            }
+        }
+        cout << sum << endl;
+    }
+    return 0;
+}
