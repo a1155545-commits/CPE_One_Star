@@ -1,0 +1,32 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    int arr[] = {10, 21, 7, 4, 9, 6, 11, 8, 5, 10, 7, 12};
+    for (int i=0; i<n; i++) {
+        int a, b;
+        cin >> a >> b;
+        while (b < arr[a-1]) {
+            b += 7;
+        }
+        b = (b - arr[a-1]) % 7;
+        if (b == 0) {
+            cout << "Monday" << endl;
+        } else if (b == 1) {
+            cout << "Tuesday" << endl;
+        } else if (b == 2) {
+            cout << "Wednesday" << endl;
+        } else if (b == 3) {
+            cout << "Thursday" << endl;
+        } else if (b == 4) {
+            cout << "Friday" << endl;
+        } else if (b == 5) {
+            cout << "Saturday" << endl;
+        } else if (b == 6) {
+            cout << "Sunday" << endl;
+        }
+    }
+    return 0;
+}
