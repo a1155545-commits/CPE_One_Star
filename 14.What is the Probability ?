@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    cout << fixed << setprecision(4);
+    for (int i=0; i<n; i++) {
+        int k, id;
+        double p;
+        cin >> k >> p >> id;
+        double q = 1 - p;
+        double ans = p;
+        for (int j=0; j<id-1; j++) {
+            ans *= q;
+        }
+        if (p == 0) {
+            cout << 0.0000 << endl;
+            continue;
+        }
+        ans /= 1 - pow(q, k);
+        cout << ans << endl;
+    }
+    return 0;
+}
