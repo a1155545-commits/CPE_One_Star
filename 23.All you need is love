@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    for (int i=0; i<n; i++) {
+        string s1, s2;
+        cin >> s1;
+        cin >> s2;
+        int temp = 1, sum1 = 0, sum2 = 0;
+        for (int j=(int)s1.length()-1; j>=0; j--) {
+            sum1 += temp * (s1[j] - '0');
+            temp *= 2;
+        }
+        temp = 1;
+        for (int j=(int)s2.length()-1; j>=0; j--) {
+            sum2 += temp * (s2[j] - '0');
+            temp *= 2;
+        }
+        if (__gcd(sum1, sum2) == 1) {
+            cout << "Pair #" << i+1 << ": Love is not all you need!" << endl;
+        } else {
+            cout << "Pair #" << i+1 << ": All you need is love!" << endl;
+        }
+    }
+    return 0;
+}
