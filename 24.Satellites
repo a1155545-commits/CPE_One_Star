@@ -4,7 +4,7 @@ using namespace std;
 int main() {
     double s, a;
     string unit;
-    double pi = 3.14159265358ㄤ
+    double pi = 3.14159265358;
     cout << fixed << setprecision(6);
     while (cin >> s >> a >> unit) {
         if (unit == "min") {
