@@ -1,0 +1,49 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+    for (int k = 1; k <= t; k++) {
+        int cost[36];
+        for (int i = 0; i < 36; i++) {
+            cin >> cost[i];
+        }
+        if (k > 1) {
+            cout << endl;
+        }
+        cout << "Case " << k << ":" << endl;
+        int q;
+        cin >> q;
+        while (q--) {
+            long long y;
+            cin >> y;
+            int base_cost[37] = {0};
+            int min_cost = 1e9;
+            for (int b = 2; b <= 36; b++) {
+                long long temp = y;
+                int sum = 0;
+                if (temp == 0) {
+                    sum = cost[0];
+                } else {
+                    while (temp > 0) {
+                        sum += cost[temp % b];
+                        temp /= b;
+                    }
+                }
+                base_cost[b] = sum;
+                if (sum < min_cost) {
+                    min_cost = sum;
+                }
+            }
+            cout << "Cheapest base(s) for number " << y << ":";
+            for (int b = 2; b <= 36; b++) {
+                if (base_cost[b] == min_cost) {
+                    cout << " " << b;
+                }
+            }
+            cout << endl;
+        }
+    }
+    return 0;
+}
