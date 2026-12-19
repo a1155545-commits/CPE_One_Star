@@ -1,0 +1,26 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    double pointx[4], pointy[4];
+    cout << fixed << setprecision(3);
+    while (cin >> pointx[0] >> pointy[0]) {
+        for (int i=1; i<4; i++) {
+            cin >> pointx[i] >> pointy[i];
+        }
+        if (pointx[0] == pointx[2] && pointy[0] == pointy[2]) {
+            swap(pointx[0], pointx[1]);
+            swap(pointy[0], pointy[1]);
+            swap(pointx[2], pointx[3]);
+            swap(pointy[2], pointy[3]);
+        } else if (pointx[0] == pointx[3] && pointy[0] == pointy[3]) {
+            swap(pointx[0], pointx[1]);
+            swap(pointy[0], pointy[1]);
+        } else if (pointx[1] == pointx[2] && pointy[1] == pointy[2]) {
+            swap(pointx[2], pointx[3]);
+            swap(pointy[2], pointy[3]);
+        }
+        cout << double(pointx[0] + pointx[2] - pointx[1]) << ' ' << pointy[0] + pointy[2] - pointy[1] << endl;
+    }
+    return 0;
+}
