@@ -1,0 +1,35 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+bool is_prime(int x) {
+    if (x < 2) {
+        return 0;
+    }
+    for (int i=2; i*i<=x; i++) {
+        if (x % i == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int main() {
+    int n;
+    while (cin >> n) {
+        if (is_prime(n) == 0) {
+            cout << n << " is not prime." << endl;
+        } else {
+            int temp = n;
+            int rev = 0;
+            while (temp > 0) {
+                rev = rev * 10 + temp % 10;
+                temp /= 10;
+            }
+                cout << n << " is emirp." << endl;
+            } else {
+                cout << n << " is prime." << endl;
+            }
+        }
+    }
+    return 0;
+}
